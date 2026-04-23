@@ -1,0 +1,151 @@
+type _ImmutableObjectStorageRefillResult = 
+ record {
+   success: opt bool;
+   topped_up_amount: opt nat;
+ };
+type _ImmutableObjectStorageRefillInformation = record {
+                                                  proposed_top_up_amount:
+                                                   opt nat;};
+type _ImmutableObjectStorageCreateCertificateResult = 
+ record {
+   blob_hash: text;
+   method: text;
+ };
+type WhyChooseUsItem = 
+ record {
+   description: text;
+   title: text;
+ };
+type UserRole = 
+ variant {
+   admin;
+   guest;
+   user;
+ };
+type Timestamp = int;
+type SiteSettings = 
+ record {
+   address: text;
+   brandName: text;
+   email: text;
+   facebookUrl: text;
+   instagramUrl: text;
+   logoImageId: opt ExternalBlob;
+   phone: text;
+   tagline: text;
+   whatsappNumber: text;
+ };
+type Product = 
+ record {
+   basePrice: nat;
+   category: Category;
+   createdAt: Timestamp;
+   description: text;
+   discountPercent: nat;
+   id: nat;
+   images: vec ExternalBlob;
+   isActive: bool;
+   isFeatured: bool;
+   name: text;
+ };
+type PaymentStatus = text;
+type PaymentMethod = text;
+type OrderStatus = text;
+type Order = 
+ record {
+   createdAt: Timestamp;
+   customerEmail: text;
+   customerName: text;
+   customerPhone: text;
+   customizationImageId: opt ExternalBlob;
+   customizationName: text;
+   customizationText: text;
+   id: nat;
+   orderStatus: OrderStatus;
+   paymentMethod: PaymentMethod;
+   paymentStatus: PaymentStatus;
+   productId: nat;
+   productName: text;
+   quantity: nat;
+   shippingAddress: text;
+   totalPrice: nat;
+ };
+type HomepageContent = 
+ record {
+   bannerIds: vec nat;
+   featuredProductIds: vec nat;
+   heroSubtitle: text;
+   heroTitle: text;
+   whyChooseUs: vec WhyChooseUsItem;
+ };
+type ExternalBlob = blob;
+type CreateOrderRequest = 
+ record {
+   customerEmail: text;
+   customerName: text;
+   customerPhone: text;
+   customizationImageId: opt ExternalBlob;
+   customizationName: text;
+   customizationText: text;
+   paymentMethod: PaymentMethod;
+   productId: nat;
+   productName: text;
+   quantity: nat;
+   shippingAddress: text;
+   totalPrice: nat;
+ };
+type Category = text;
+type Banner = 
+ record {
+   createdAt: int;
+   id: nat;
+   imageId: ExternalBlob;
+   isActive: bool;
+   linkUrl: text;
+   order: nat;
+   subtitle: text;
+   title: text;
+ };
+service : {
+  _immutableObjectStorageBlobsAreLive: (hashes: vec blob) -> (vec bool) query;
+  _immutableObjectStorageBlobsToDelete: () -> (vec blob) query;
+  _immutableObjectStorageConfirmBlobDeletion: (blobs: vec blob) -> ();
+  _immutableObjectStorageCreateCertificate: (blobHash: text) ->
+   (_ImmutableObjectStorageCreateCertificateResult);
+  _immutableObjectStorageRefillCashier: (refillInformation:
+   opt _ImmutableObjectStorageRefillInformation) ->
+   (_ImmutableObjectStorageRefillResult);
+  _immutableObjectStorageUpdateGatewayPrincipals: () -> ();
+  _initializeAccessControl: () -> ();
+  addAdmin: (principalText: text) -> (bool);
+  assignCallerUserRole: (user: principal, role: UserRole) -> ();
+  createBanner: (title: text, subtitle: text, imageId: ExternalBlob, linkUrl:
+   text, isActive: bool, order: nat) -> (nat);
+  createOrder: (req: CreateOrderRequest) -> (Order);
+  createProduct: (name: text, description: text, category: Category,
+   basePrice: nat, discountPercent: nat, images: vec ExternalBlob, isActive:
+   bool, isFeatured: bool) -> (nat);
+  deleteBanner: (id: nat) -> (bool);
+  deleteProduct: (id: nat) -> (bool);
+  getAdmins: () -> (vec text) query;
+  getAllBanners: () -> (vec Banner) query;
+  getBanners: () -> (vec Banner) query;
+  getCallerUserRole: () -> (UserRole) query;
+  getFeaturedProducts: () -> (vec Product) query;
+  getHomepageContent: () -> (HomepageContent) query;
+  getOrderById: (id: nat) -> (opt Order) query;
+  getOrders: () -> (vec Order) query;
+  getProductById: (id: nat) -> (opt Product) query;
+  getProducts: () -> (vec Product) query;
+  getProductsByCategory: (category: Category) -> (vec Product) query;
+  getSiteSettings: () -> (SiteSettings) query;
+  initProducts: () -> ();
+  isCallerAdmin: () -> (bool) query;
+  removeAdmin: (principalText: text) -> (bool);
+  updateBanner: (banner: Banner) -> (bool);
+  updateHomepageContent: (content: HomepageContent) -> ();
+  updateOrderStatus: (id: nat, status: OrderStatus) -> (bool);
+  updatePaymentStatus: (id: nat, status: PaymentStatus) -> (bool);
+  updateProduct: (product: Product) -> (bool);
+  updateSiteSettings: (settings: SiteSettings) -> ();
+}

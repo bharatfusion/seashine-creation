@@ -1,0 +1,146 @@
+// Version: 3.0.0
+type Banner__5273899 =
+  {
+    createdAt : Int;
+    id : Nat;
+    imageId : ExternalBlob__671167343;
+    isActive : Bool;
+    linkUrl : Text;
+    order : Nat;
+    subtitle : Text;
+    title : Text
+  };
+type Category__951250105 = Text;
+type Data__791452850<K, V> =
+  {var count : Nat__490723111; kvs : [var ?(K, V)]};
+type ExternalBlob__671167343 = Blob;
+type HomepageContent__366751888 =
+  {
+    bannerIds : [Nat];
+    featuredProductIds : [Nat];
+    heroSubtitle : Text;
+    heroTitle : Text;
+    whyChooseUs : [WhyChooseUsItem__937838390]
+  };
+type Internal__8484328<K, V> =
+  {children : [var ?Node__46230540<K, V>]; data : Data__791452850<K, V>};
+type Leaf__809889148<K, V> = {data : Data__791452850<K, V>};
+type Map__158565046<K, V> = Map__297112838<K, V>;
+type Map__297112838<K, V> =
+  {var root : Node__46230540<K, V>; var size : Nat__490723111};
+type Map__605269027<K, V> = Map__158565046<K, V>;
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type Node__46230540<K, V> =
+  {#internal : Internal__8484328<K, V>; #leaf : Leaf__809889148<K, V>};
+type OldHomepageContent__436135212 =
+  {
+    featuredProductIds : [Nat];
+    heroSubtitle : Text;
+    heroTitle : Text;
+    whyChooseUs : [OldWhyChooseUsItem__996850102]
+  };
+type OldWhyChooseUsItem__996850102 = {description : Text; title : Text};
+type OrderStatus__591380551 = Text;
+type Order__720360493 =
+  {
+    createdAt : Timestamp__301639476;
+    customerEmail : Text;
+    customerName : Text;
+    customerPhone : Text;
+    customizationImageId : ?ExternalBlob__671167343;
+    customizationName : Text;
+    customizationText : Text;
+    id : Nat;
+    orderStatus : OrderStatus__591380551;
+    paymentMethod : PaymentMethod__731196174;
+    paymentStatus : PaymentStatus__747012114;
+    productId : Nat;
+    productName : Text;
+    quantity : Nat;
+    shippingAddress : Text;
+    totalPrice : Nat
+  };
+type PaymentMethod__731196174 = Text;
+type PaymentStatus__747012114 = Text;
+type Product__247116600 =
+  {
+    basePrice : Nat;
+    category : Category__951250105;
+    createdAt : Timestamp__301639476;
+    description : Text;
+    discountPercent : Nat;
+    id : Nat;
+    images : [ExternalBlob__671167343];
+    isActive : Bool;
+    isFeatured : Bool;
+    name : Text
+  };
+type SiteSettings__359912925 =
+  {
+    address : Text;
+    brandName : Text;
+    email : Text;
+    facebookUrl : Text;
+    instagramUrl : Text;
+    logoImageId : ?ExternalBlob__671167343;
+    phone : Text;
+    tagline : Text;
+    whatsappNumber : Text
+  };
+type Timestamp__301639476 = Int;
+type UserRole__1073662873 = {#admin; #guest; #user};
+type WhyChooseUsItem__937838390 = {description : Text; title : Text};
+actor ({
+  stable accessControlState :
+    {
+      var adminAssigned : Bool;
+      userRoles : Map__605269027<Principal, UserRole__1073662873>
+    };
+  stable banners :
+    {
+      var root : Node__46230540<Nat, Banner__5273899>;
+      var size : Nat__490723111
+    };
+  in homepageContent : {var value : OldHomepageContent__436135212};
+  stable nextBannerId : {var value : Nat};
+  stable nextOrderId : {var value : Nat};
+  stable nextProductId : {var value : Nat};
+  stable orders :
+    {
+      var root : Node__46230540<Nat, Order__720360493>;
+      var size : Nat__490723111
+    };
+  stable products :
+    {
+      var root : Node__46230540<Nat, Product__247116600>;
+      var size : Nat__490723111
+    };
+  stable siteSettings : {var value : SiteSettings__359912925}
+}, {
+  stable accessControlState :
+    {
+      var adminAssigned : Bool;
+      userRoles : Map__605269027<Principal, UserRole__1073662873>
+    };
+  stable banners :
+    {
+      var root : Node__46230540<Nat, Banner__5273899>;
+      var size : Nat__490723111
+    };
+  stable homepageContent : {var value : HomepageContent__366751888};
+  stable nextBannerId : {var value : Nat};
+  stable nextOrderId : {var value : Nat};
+  stable nextProductId : {var value : Nat};
+  stable orders :
+    {
+      var root : Node__46230540<Nat, Order__720360493>;
+      var size : Nat__490723111
+    };
+  stable products :
+    {
+      var root : Node__46230540<Nat, Product__247116600>;
+      var size : Nat__490723111
+    };
+  stable siteSettings : {var value : SiteSettings__359912925}
+}) ;

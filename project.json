@@ -1,0 +1,27 @@
+{
+  "overview": "A premium, mobile-first e-commerce website for Seashine Creation — a luxury resin art brand. Features a stunning homepage, product catalog with customization options, WhatsApp ordering, Razorpay payments, and a full admin dashboard for managing products and orders.",
+  "features": [
+    "Luxury homepage with hero banner, category sections, and testimonials",
+    "Product catalog with category filters, search, and sorting",
+    "Product detail pages with image carousel and customization inputs",
+    "WhatsApp ordering with pre-filled product details",
+    "Checkout with Cash on Delivery and Razorpay payment options",
+    "Admin dashboard for product management and image uploads",
+    "Order management with customization data tracking",
+    "Mobile-first responsive design with teal and gold accents"
+  ],
+  "category": "e-commerce",
+  "tags": [
+    "resin-art",
+    "e-commerce",
+    "handmade",
+    "jewelry",
+    "admin-panel",
+    "whatsapp",
+    "razorpay",
+    "india",
+    "mobile-first",
+    "luxury"
+  ],
+  "last_updated": "2026-04-22T15:49:06.999Z"
+}
